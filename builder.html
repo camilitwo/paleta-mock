@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Builder visual para probar 6 templates de marca con colores, tipografias y componentes UI.">
+  <title>Paleta Mock - Template Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #f4f6f7;
+      --surface: #ffffff;
+      --surface-2: #f8f9fa;
+      --ink: #1e293b;
+      --ink-deep: #111827;
+      --muted: #596066;
+      --line: #e5e7eb;
+      --primary: #f6c042;
+      --primary-text: #111827;
+      --primary-soft: #fdf4dc;
+      --secondary: #fde2e4;
+      --secondary-soft: #fff0f3;
+      --warm-page: #f3efe3;
+      --warm-surface: #f8f9f3;
+      --warm-line: #ebe3d9;
+      --warm-ink: #3d3a37;
+      --warm-muted: #736b66;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --button-radius: 999px;
+      --display-font: "Outfit", system-ui, sans-serif;
+      --body-font: "Outfit", system-ui, sans-serif;
+      --mono-font: "JetBrains Mono", monospace;
+      --shadow: 0 18px 48px rgba(30, 41, 59, .08), 0 1px 3px rgba(30, 41, 59, .04);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0) 320px),
+        var(--page);
+      font-family: var(--body-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select { font: inherit; }
+
+    button,
+    select { cursor: pointer; }
+
+    a { color: inherit; }
+
+    .app {
+      width: min(1500px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 18px 0 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0 16px;
+      background: linear-gradient(180deg, rgba(244,246,247,.96), rgba(244,246,247,.82));
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--primary-text);
+      background: var(--primary);
+      font-family: var(--mono-font);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(246, 192, 66, .28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .top-link,
+    .icon-button,
+    .select,
+    .segmented button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.8);
+      color: var(--ink);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 15px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 38px;
+      place-items: center;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 15px;
+    }
+
+    .top-link:hover,
+    .icon-button:hover,
+    .select:hover,
+    .segmented button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(246, 192, 66, .7);
+      background: #fff;
+    }
+
+    .segmented {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.64);
+    }
+
+    .segmented button {
+      min-height: 32px;
+      padding: 0 13px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .segmented button.is-active {
+      color: var(--primary-text);
+      background: var(--primary);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.86);
+      box-shadow: var(--shadow);
+    }
+
+    .preset-panel,
+    .control-panel {
+      position: sticky;
+      top: 78px;
+      max-height: calc(100dvh - 96px);
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .panel-header {
+      margin-bottom: 14px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .panel-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .preset-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .preset-card {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      text-align: left;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .preset-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(246,192,66,.78);
+      box-shadow: 0 10px 24px rgba(30,41,59,.07);
+    }
+
+    .preset-card.is-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(246,192,66,.18);
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-id {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--accent-text, #866514);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .preset-palette {
+      display: flex;
+      gap: 5px;
+    }
+
+    .preset-palette span {
+      width: 18px;
+      height: 18px;
+      border-radius: 7px;
+      border: 1px solid rgba(17,24,39,.09);
+    }
+
+    .preset-card strong {
+      display: block;
+      margin-top: 11px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .preset-card p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .stage {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .hero-builder {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr);
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #866514;
+      font-family: var(--mono-font);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero-intro h2 {
+      margin: 12px 0 0;
+      font-family: var(--display-font);
+      font-size: clamp(34px, 4.1vw, 62px);
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .hero-intro p {
+      max-width: 560px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .status-item {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .status-item small {
+      display: block;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .status-item strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+
+    .preview-shell {
+      overflow: hidden;
+      min-height: 540px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .preview-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .preview-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .preview-toolbar span {
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    #templatePreview {
+      min-height: 490px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .preview-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 62px;
+      padding: 0 34px;
+      font-family: var(--body-font);
+    }
+
+    .preview-nav .logo {
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .preview-nav ul {
+      display: flex;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .preview-nav a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: .74;
+    }
+
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--button-radius);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .preview-btn:hover { transform: translateY(-1px); }
+
+    .preview-btn.primary {
+      color: var(--primary-text);
+      background: var(--primary);
+      box-shadow: 0 7px 20px rgba(246,192,66,.24);
+    }
+
+    .preview-btn.secondary {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    .preview-btn.dark {
+      color: #fff;
+      background: var(--ink-deep);
+    }
+
+    .preview-hero {
+      display: grid;
+      min-height: 390px;
+    }
+
+    .preview-copy h1 {
+      margin: 0;
+      font-family: var(--display-font);
+      font-size: var(--headline-size, clamp(34px, 5vw, 56px));
+      line-height: 1.04;
+      letter-spacing: 0;
+      font-weight: var(--headline-weight, 800);
+      text-wrap: balance;
+    }
+
+    .preview-copy p {
+      max-width: 420px;
+      margin: 16px 0 0;
+      color: var(--preview-muted, var(--muted));
+      font-size: 15px;
+      line-height: 1.58;
+    }
+
+    .preview-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .preview-image {
+      overflow: hidden;
+      border-radius: var(--image-radius, var(--radius));
+      box-shadow: var(--image-shadow, none);
+    }
+
+    .preview-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .preview-faq {
+      padding: 44px 34px;
+    }
+
+    .preview-faq h2 {
+      margin: 0 0 22px;
+      font-family: var(--display-font);
+      font-size: 25px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .faq-grid,
+    .faq-list,
+    .faq-asym,
+    .faq-numbered {
+      display: grid;
+      gap: 11px;
+    }
+
+    .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .faq-asym { grid-template-columns: 1.2fr .8fr; }
+    .faq-numbered { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .faq-item {
+      padding: 17px;
+      border: 1px solid var(--faq-line, var(--line));
+      border-radius: var(--radius);
+      background: var(--faq-bg, var(--surface));
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--preview-muted, var(--muted));
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .faq-item.featured {
+      grid-row: span 2;
+      background: var(--secondary);
+      border-color: transparent;
+    }
+
+    .faq-number {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--preview-muted, var(--muted));
+      font-family: var(--mono-font);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .template-a {
+      --preview-muted: #596066;
+      --image-radius: 0;
+      background: var(--surface);
+    }
+
+    .template-a .preview-nav {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .template-a .preview-hero {
+      grid-template-columns: 1.08fr .92fr;
+      background: var(--secondary);
+    }
+
+    .template-a .preview-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 42px;
+    }
+
+    .template-a .preview-faq {
+      background: var(--surface);
+    }
+
+    .template-a .faq-item {
+      box-shadow: 0 2px 12px rgba(253,226,228,.45);
+    }
+
+    .template-b {
+      --headline-weight: 300;
+      --preview-muted: #596066;
+      background: var(--surface);
+    }
+
+    .template-b .preview-nav { background: var(--surface); }
+
+    .template-b .preview-hero {
+      grid-template-columns: 1fr;
+      padding: 58px 42px 46px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--secondary) 0%, var(--primary-soft) 48%, var(--surface) 100%);
+    }
+
+    .template-b .preview-copy {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .template-b .preview-copy p { margin-left: auto; margin-right: auto; }
+    .template-b .preview-actions { justify-content: center; }
+
+    .template-b .preview-image {
+      max-width: 690px;
+      height: 240px;
+      margin: 34px auto 0;
+      --image-shadow: 0 12px 42px rgba(30,41,59,.1);
+    }
+
+    .template-b .preview-faq { background: var(--secondary-soft); }
+
+    .template-c {
+      --radius: 0px;
+      --button-radius: 0px;
+      --image-radius: 0px;
+      --preview-muted: #596066;
+      background: var(--surface);
+    }
+
+    .template-c .preview-nav {
+      border-bottom: 2px solid var(--primary);
+      background: var(--surface);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .template-c .preview-hero {
+      grid-template-columns: 1fr;
+      padding: 42px 34px 0;
+      background: var(--surface);
+    }
+
+    .template-c .preview-copy {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .template-c .preview-copy p { margin-top: 0; }
+
+    .template-c .preview-image {
+      height: 220px;
+      margin: 0 -34px;
+    }
+
+    .template-c .preview-faq {
+      background: var(--secondary);
+    }
+
+    .template-c .faq-grid {
+      display: flex;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .template-c .faq-item {
+      min-width: 210px;
+      border-top: 3px solid var(--primary);
+      border-radius: 0;
+    }
+
+    .template-d {
+      --preview-muted: #524c47;
+      --primary: #edd4cc;
+      --primary-text: #3d3a37;
+      --primary-soft: #f8e9e4;
+      background: var(--secondary);
+      color: var(--ink);
+    }
+
+    .template-d .preview-nav {
+      border-bottom: 1px solid #ebe3d9;
+      background: var(--surface);
+    }
+
+    .template-d .preview-hero {
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      padding: 44px 38px;
+      background: var(--secondary);
+      align-items: center;
+    }
+
+    .template-d .preview-image {
+      max-width: 320px;
+      aspect-ratio: 4 / 5;
+      justify-self: center;
+      border-radius: 48% 52% 40% 60% / 45% 55% 45% 55%;
+      --image-shadow: 0 12px 38px rgba(86,83,80,.11);
+    }
+
+    .template-d .preview-faq {
+      background: var(--secondary-soft);
+      --faq-line: #ebe3d9;
+      --faq-bg: var(--surface);
+    }
+
+    .template-e {
+      --preview-muted: #736b66;
+      --primary: #edd4cc;
+      --primary-text: #3d3a37;
+      --primary-soft: #f8e9e4;
+      background: var(--primary);
+      color: var(--ink);
+    }
+
+    .template-e .preview-nav { background: var(--primary); }
+
+    .template-e .preview-hero {
+      grid-template-columns: 1fr;
+      padding: 56px 38px 42px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+    }
+
+    .template-e .preview-copy {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .template-e .preview-copy p { margin-left: auto; margin-right: auto; }
+    .template-e .preview-actions { justify-content: center; }
+
+    .template-e .preview-image {
+      max-width: 650px;
+      height: 235px;
+      margin: 34px auto 0;
+      --image-shadow: 0 16px 48px rgba(86,83,80,.12);
+    }
+
+    .template-e .preview-faq {
+      background: var(--secondary);
+      --faq-line: #ebe3d9;
+      --faq-bg: transparent;
+    }
+
+    .template-e .faq-list .faq-item {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 8px;
+      border-width: 0 0 1px;
+      border-radius: 0;
+      padding-left: 0;
+    }
+
+    .template-e .faq-list .faq-item::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .template-f {
+      --radius: 0px;
+      --button-radius: 0px;
+      --image-radius: 0px;
+      --preview-muted: #736b66;
+      --primary: #3d3a37;
+      --primary-text: #f8f9f3;
+      --primary-soft: #d4d2d0;
+      background: var(--secondary);
+      color: var(--ink);
+    }
+
+    .template-f .preview-nav {
+      border-bottom: 1px solid #d4d2d0;
+      background: var(--surface);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .template-f .preview-hero {
+      grid-template-columns: 1fr;
+      padding: 48px 34px 0;
+      background: var(--secondary);
+    }
+
+    .template-f .preview-copy {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .template-f .preview-image {
+      height: 220px;
+      margin: 0 -34px;
+    }
+
+    .template-f .preview-faq {
+      background: var(--surface);
+      --faq-line: #d4d2d0;
+      --faq-bg: transparent;
+    }
+
+    .template-f .faq-numbered .faq-item {
+      border-width: 0 0 1px;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .builder-section {
+      padding: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 15px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .token-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .token-swatch {
+      min-height: 104px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: var(--ink);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .token-swatch.dark-text { color: #111827; }
+    .token-swatch.light-text { color: #fff; }
+
+    .neutral-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 104px;
+    }
+
+    .token-body {
+      padding: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .token-body strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .token-body span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .type-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .type-card small {
+      display: block;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .type-card h3 {
+      margin: 16px 0 14px;
+      font-size: clamp(36px, 5vw, 70px);
+      line-height: .94;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .type-card.display h3 {
+      font-family: var(--display-font);
+      font-weight: var(--headline-weight, 800);
+    }
+
+    .type-card.body h3 {
+      font-family: var(--body-font);
+      font-weight: 600;
+    }
+
+    .type-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .type-meta b {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ui-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .ui-card {
+      min-height: 168px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .ui-card.wide { grid-column: span 2; }
+
+    .ui-title {
+      margin-bottom: 13px;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .label-row,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .label.gold { background: var(--primary-soft); color: #866514; }
+    .label.rose { background: var(--secondary-soft); color: #8d4b54; }
+    .label.gray { background: var(--surface-2); color: var(--muted); }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: max(8px, calc(var(--radius) - 2px));
+      outline: 0;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(246,192,66,.18);
+    }
+
+    .mini-image-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .mini-image-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+    }
+
+    .mini-image-card div {
+      padding: 12px;
+    }
+
+    .mini-image-card h3 {
+      margin: 0;
+      font-family: var(--display-font);
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+
+    .mini-image-card p {
+      margin: 6px 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .text-card {
+      display: flex;
+      min-height: 116px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px;
+      border-radius: var(--radius);
+      background: var(--secondary-soft);
+    }
+
+    .text-card p {
+      margin: 0;
+      font-family: var(--display-font);
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .text-card span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .control-group {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .control-group:first-of-type { border-top: 0; padding-top: 0; }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .select,
+    .range-input {
+      width: 100%;
+    }
+
+    .select {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .range-input {
+      accent-color: var(--primary);
+    }
+
+    .swatch-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-choice {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--choice);
+    }
+
+    .swatch-choice.is-active {
+      box-shadow: 0 0 0 3px rgba(246,192,66,.28);
+      border-color: var(--primary);
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .summary-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .summary-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--dot);
+    }
+
+    .summary-item small {
+      display: block;
+      color: var(--muted);
+      font-family: var(--mono-font);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .export-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--ink-deep);
+    }
+
+    .export-box p {
+      margin: 0 0 12px;
+      color: rgba(255,255,255,.74);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .export-box button {
+      width: 100%;
+      min-height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink-deep);
+      font-weight: 800;
+    }
+
+    body.dark {
+      --page: #111827;
+      --surface: #1e293b;
+      --surface-2: #111827;
+      --ink: #f8f9fa;
+      --ink-deep: #020617;
+      --muted: #c5cbd3;
+      --line: #334155;
+      --shadow: 0 18px 48px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    body.dark .topbar {
+      background: linear-gradient(180deg, rgba(17,24,39,.96), rgba(17,24,39,.82));
+    }
+
+    body.dark .panel,
+    body.dark .preset-card,
+    body.dark .status-item,
+    body.dark .preview-toolbar,
+    body.dark .token-card,
+    body.dark .type-card,
+    body.dark .ui-card,
+    body.dark .summary-item,
+    body.dark .field input,
+    body.dark .mini-image-card {
+      background: rgba(30,41,59,.94);
+    }
+
+    body.dark .preview-shell,
+    body.dark #templatePreview { background: #1e293b; }
+
+    body.dark .preview-btn.secondary {
+      color: #f8f9fa;
+      background: #1e293b;
+      border-color: #475569;
+    }
+
+    @media (max-width: 1260px) {
+      .workspace {
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+
+      .control-panel {
+        position: static;
+        max-height: none;
+        grid-column: 1 / -1;
+      }
+
+      .control-grid-desktop {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace,
+      .hero-builder {
+        grid-template-columns: 1fr;
+      }
+
+      .preset-panel {
+        position: static;
+        max-height: none;
+      }
+
+      .preset-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .token-grid,
+      .ui-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app { width: min(100% - 28px, 1500px); padding-top: 10px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .top-actions { justify-content: flex-start; }
+      .preset-list,
+      .token-grid,
+      .type-grid,
+      .ui-grid,
+      .control-grid-desktop,
+      .status-row,
+      .template-a .preview-hero,
+      .template-d .preview-hero,
+      .template-c .preview-copy,
+      .template-f .preview-copy,
+      .faq-grid,
+      .faq-asym,
+      .faq-numbered {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-builder,
+      .builder-section,
+      .preset-panel,
+      .control-panel { padding: 14px; }
+
+      .preview-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        height: auto;
+        padding: 18px;
+      }
+
+      .preview-nav ul { flex-wrap: wrap; gap: 12px; }
+
+      .template-a .preview-copy,
+      .template-d .preview-hero,
+      .template-e .preview-hero,
+      .template-b .preview-hero,
+      .template-c .preview-hero,
+      .template-f .preview-hero {
+        padding: 32px 22px;
+      }
+
+      .template-c .preview-image,
+      .template-f .preview-image { margin: 0 -22px; }
+
+      .preview-faq { padding: 32px 22px; }
+      .ui-card.wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PM</div>
+        <div>
+          <h1>Paleta Mock Builder</h1>
+          <p>6 templates + editor visual para presentar decisiones de marca</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="top-link" href="index.html">Ver 6 opciones</a>
+        <div class="segmented" aria-label="Vista de trabajo">
+          <button class="is-active" type="button" data-view="preview">Preview</button>
+          <button type="button" data-view="tokens">Tokens</button>
+        </div>
+        <button class="icon-button" type="button" title="Regenerar preset" onclick="randomizePreset()">R</button>
+        <button class="icon-button" type="button" title="Cambiar claro/oscuro" onclick="toggleMode()">D</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel preset-panel" aria-label="Templates">
+        <div class="panel-header">
+          <h2>Templates</h2>
+          <p>Elige una direccion de las 6 opciones originales y ajusta sus tokens sin perder el concepto visual.</p>
+        </div>
+        <div class="preset-list" id="presetList"></div>
+      </aside>
+
+      <main class="stage">
+        <section class="panel hero-builder" aria-labelledby="builder-title">
+          <div class="hero-intro">
+            <div>
+              <span class="eyebrow">Client-ready builder</span>
+              <h2 id="builder-title">Probar la marca como sistema, no como paleta aislada.</h2>
+              <p>Esta pantalla muestra como cambian colores, tipografias, botones, formularios, cards e imagenes dentro de templates reales. Sirve para presentar alternativas y tomar decisiones con contexto.</p>
+            </div>
+            <div class="status-row">
+              <div class="status-item">
+                <small>Template activo</small>
+                <strong id="activeTemplateName">Aire rosa</strong>
+              </div>
+              <div class="status-item">
+                <small>Display</small>
+                <strong id="activeDisplayName">Outfit</strong>
+              </div>
+              <div class="status-item">
+                <small>Componentes</small>
+                <strong>Buttons · Forms · Cards</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-shell">
+            <div class="preview-toolbar">
+              <div class="preview-title" id="previewTitle">Opcion A - Aire rosa</div>
+              <span id="previewMeta">soft / split / friendly</span>
+            </div>
+            <div id="templatePreview"></div>
+          </div>
+        </section>
+
+        <section class="panel builder-section" id="tokensSection" aria-labelledby="colors-title">
+          <div class="section-head">
+            <div>
+              <h2 id="colors-title">Colors</h2>
+              <p>Paleta definida del proyecto: navy, gold, rosa, crema y dusty rose. Los cambios viven solo dentro del template activo y se combinan en 4 niveles.</p>
+            </div>
+            <button class="icon-button" type="button" title="Rotar color primario" onclick="rotatePrimary()">C</button>
+          </div>
+          <div class="token-grid">
+            <article class="token-card">
+              <div class="token-swatch dark-text" id="primaryToken">
+                <span>Nivel 1</span><span id="primaryHex">#F6C042</span>
+              </div>
+              <div class="token-body">
+                <strong>Accion</strong>
+                <span>botones / links / indicadores</span>
+              </div>
+            </article>
+            <article class="token-card">
+              <div class="token-swatch dark-text" id="secondaryToken">
+                <span>Nivel 2</span><span id="secondaryHex">#FDE2E4</span>
+              </div>
+              <div class="token-body">
+                <strong>Base</strong>
+                <span>hero / bloques grandes</span>
+              </div>
+            </article>
+            <article class="token-card">
+              <div class="token-swatch dark-text" id="surfaceToken">
+                <span>Nivel 3</span><span id="surfaceHex">#FFFFFF</span>
+              </div>
+              <div class="token-body">
+                <strong>Superficie</strong>
+                <span>cards / nav / FAQ</span>
+              </div>
+            </article>
+            <article class="token-card">
+              <div class="token-swatch light-text" id="inkToken">
+                <span>Nivel 4</span><span id="inkHex">#1E293B</span>
+              </div>
+              <div class="token-body">
+                <strong>Tinta</strong>
+                <span>titulos / texto / bordes fuertes</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel builder-section" aria-labelledby="type-title">
+          <div class="section-head">
+            <div>
+              <h2 id="type-title">Typography</h2>
+              <p>Prueba una fuente para titulos y otra para lectura. El preview usa las mismas fuentes en navegacion, hero, FAQ y componentes.</p>
+            </div>
+          </div>
+          <div class="type-grid">
+            <article class="type-card display">
+              <small>Heading font</small>
+              <h3 id="displayTypePreview">Outfit</h3>
+              <div class="type-meta">
+                <div><small>Proveedor</small><b>Google Fonts</b></div>
+                <div><small>Categoria</small><b id="displayCategory">Rounded Sans</b></div>
+                <div><small>Peso</small><b id="displayWeight">800</b></div>
+              </div>
+            </article>
+            <article class="type-card body">
+              <small>Body font</small>
+              <h3 id="bodyTypePreview">Outfit</h3>
+              <div class="type-meta">
+                <div><small>Proveedor</small><b>Google Fonts</b></div>
+                <div><small>Categoria</small><b id="bodyCategory">Rounded Sans</b></div>
+                <div><small>Uso</small><b>Copy / UI</b></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel builder-section" aria-labelledby="ui-title">
+          <div class="section-head">
+            <div>
+              <h2 id="ui-title">UI Styling</h2>
+              <p>Componentes de muestra para revisar contraste, radios, botones, labels, inputs, cards con imagen y cards de texto.</p>
+            </div>
+          </div>
+          <div class="ui-grid">
+            <article class="ui-card">
+              <div class="ui-title">Buttons</div>
+              <div class="button-row">
+                <button class="preview-btn primary" type="button">Primary</button>
+                <button class="preview-btn secondary" type="button">Secondary</button>
+              </div>
+            </article>
+            <article class="ui-card">
+              <div class="ui-title">Labels</div>
+              <div class="label-row">
+                <span class="label gold">Nuevo</span>
+                <span class="label rose">Activo</span>
+                <span class="label gray">Draft</span>
+              </div>
+            </article>
+            <article class="ui-card">
+              <div class="ui-title">Inputs</div>
+              <div class="field">
+                <label for="demoName">Nombre</label>
+                <input id="demoName" value="Programa intensivo">
+              </div>
+              <div class="field">
+                <label for="demoTone">Tono</label>
+                <input id="demoTone" value="Cercano, claro, profesional">
+              </div>
+            </article>
+            <article class="ui-card wide">
+              <div class="ui-title">Card con imagen</div>
+              <div class="mini-image-card">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Grupo de personas revisando material de aprendizaje">
+                <div>
+                  <h3>Workshop template</h3>
+                  <p>Una card para ver como conviven imagen, headline, texto y CTA.</p>
+                  <button class="preview-btn primary" type="button">Usar bloque</button>
+                </div>
+              </div>
+            </article>
+            <article class="ui-card">
+              <div class="ui-title">Card de texto</div>
+              <div class="text-card">
+                <p>La identidad se decide mirando componentes reales.</p>
+                <span>Principio del sistema</span>
+              </div>
+            </article>
+            <article class="ui-card">
+              <div class="ui-title">Card con boton</div>
+              <div class="mini-image-card">
+                <div>
+                  <h3>Style audit</h3>
+                  <p>Revisa contraste, bordes y estados antes de elegir.</p>
+                  <button class="preview-btn secondary" type="button">Revisar</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel control-panel" aria-label="Controles del builder">
+        <div class="panel-header">
+          <h2>Controles</h2>
+          <p>Ajustes pensados para presentar y comparar rapido frente a cliente.</p>
+        </div>
+
+        <div class="control-grid-desktop">
+          <div class="control-group">
+            <div class="control-label"><span>Nivel 1 accion</span><span id="primaryName">Accent Gold</span></div>
+            <div class="swatch-choice-grid" id="primaryChoices"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Nivel 2 base</span><span id="secondaryName">Pink Light</span></div>
+            <div class="swatch-choice-grid" id="secondaryChoices"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Nivel 3 superficie</span><span id="surfaceName">Surface White</span></div>
+            <div class="swatch-choice-grid" id="surfaceChoices"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Nivel 4 tinta</span><span id="inkName">Navy Primary</span></div>
+            <div class="swatch-choice-grid" id="inkChoices"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Display font</span><span id="fontName">Outfit</span></div>
+            <select class="select" id="displayFontSelect" onchange="setDisplayFont(this.value)"></select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Body font</span><span id="bodyFontName">Outfit</span></div>
+            <select class="select" id="bodyFontSelect" onchange="setBodyFont(this.value)"></select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Headline weight</span><span id="weightValue">800</span></div>
+            <input class="range-input" id="weightRange" type="range" min="300" max="800" step="100" value="800" oninput="setHeadlineWeight(this.value)">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Corner radius</span><span id="radiusValue">14px</span></div>
+            <input class="range-input" id="radiusRange" type="range" min="0" max="24" step="2" value="14" oninput="setRadius(this.value)">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Button style</span><span id="buttonStyleValue">Pill</span></div>
+            <select class="select" id="buttonStyleSelect" onchange="setButtonStyle(this.value)">
+              <option value="999">Pill</option>
+              <option value="12">Soft rounded</option>
+              <option value="0">Editorial sharp</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Image mood</span><span id="imageMoodValue">Learning</span></div>
+            <select class="select" id="imageSelect" onchange="setImageMood(this.value)">
+              <option value="learning">Learning</option>
+              <option value="studio">Studio</option>
+              <option value="editorial">Editorial</option>
+              <option value="workspace">Workspace</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-list">
+          <div class="summary-item">
+            <span class="summary-dot" id="summaryPrimaryDot" style="--dot:#f6c042"></span>
+            <div><small>Nivel 1 accion</small><strong id="summaryPrimary">Accent Gold · #F6C042</strong></div>
+          </div>
+          <div class="summary-item">
+            <span class="summary-dot" id="summarySecondaryDot" style="--dot:#fde2e4"></span>
+            <div><small>Nivel 2 base</small><strong id="summarySecondary">Pink Light · #FDE2E4</strong></div>
+          </div>
+          <div class="summary-item">
+            <span class="summary-dot" id="summarySurfaceDot" style="--dot:#ffffff"></span>
+            <div><small>Nivel 3 superficie</small><strong id="summarySurface">Surface White · #FFFFFF</strong></div>
+          </div>
+          <div class="summary-item">
+            <span class="summary-dot" id="summaryInkDot" style="--dot:#1e293b"></span>
+            <div><small>Nivel 4 tinta</small><strong id="summaryInk">Navy Primary · #1E293B</strong></div>
+          </div>
+          <div class="summary-item">
+            <span class="summary-dot" style="--dot:linear-gradient(135deg,#fff,#e5e7eb,#1e293b)"></span>
+            <div><small>Template</small><strong id="summaryTemplate">A - Aire rosa</strong></div>
+          </div>
+        </div>
+
+        <div class="export-box">
+          <p>Usa esta vista para conversar decisiones: primero se elige template, despues se ajustan roles visuales y componentes.</p>
+          <button type="button" onclick="copySummary()">Copiar resumen</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const colors = {
+      white: { name: "Surface White", hex: "#FFFFFF", text: "#111827", soft: "#F8F9FA" },
+      gold: { name: "Accent Gold", hex: "#F6C042", text: "#111827", soft: "#FDF4DC" },
+      navy: { name: "Navy Primary", hex: "#1E293B", text: "#FFFFFF", soft: "#E8EDF4" },
+      pink: { name: "Pink Light", hex: "#FDE2E4", text: "#1E293B", soft: "#FFF0F3" },
+      rose: { name: "Dusty Rose", hex: "#EDD4CC", text: "#3D3A37", soft: "#F8E9E4" },
+      cream: { name: "Cream Base", hex: "#F3EFE3", text: "#3D3A37", soft: "#F8F9F3" },
+      taupe: { name: "Taupe", hex: "#736B66", text: "#FFFFFF", soft: "#EBE3D9" },
+      beige: { name: "Beige", hex: "#EBE3D9", text: "#3D3A37", soft: "#F8F9F3" },
+      gray: { name: "Gray Medium", hex: "#596066", text: "#FFFFFF", soft: "#E5E7EB" }
+    };
+
+    const fonts = {
+      outfit: { name: "Outfit", family: '"Outfit", system-ui, sans-serif', category: "Rounded Sans" },
+      manrope: { name: "Manrope", family: '"Manrope", system-ui, sans-serif', category: "Humanist Sans" },
+      jakarta: { name: "Plus Jakarta Sans", family: '"Plus Jakarta Sans", system-ui, sans-serif', category: "Geometric Sans" },
+      sora: { name: "Sora", family: '"Sora", system-ui, sans-serif', category: "Tech Sans" },
+      space: { name: "Space Grotesk", family: '"Space Grotesk", system-ui, sans-serif', category: "Grotesk" },
+      dm: { name: "DM Sans", family: '"DM Sans", system-ui, sans-serif', category: "Neutral Sans" }
+    };
+
+    const imageMoods = {
+      learning: {
+        name: "Learning",
+        hero: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=80",
+        alt: "Personas aprendiendo juntas en una mesa"
+      },
+      studio: {
+        name: "Studio",
+        hero: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=80",
+        alt: "Estudio moderno con luz natural"
+      },
+      editorial: {
+        name: "Editorial",
+        hero: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80",
+        alt: "Persona trabajando en un computador"
+      },
+      workspace: {
+        name: "Workspace",
+        hero: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1100&q=80",
+        alt: "Equipo revisando una interfaz en una oficina"
+      }
+    };
+
+    const templates = [
+      {
+        id: "a",
+        label: "A",
+        name: "Aire rosa",
+        tone: "soft / split / friendly",
+        description: "Hero split sobre rosa claro, gold como accion y FAQ en cards suaves.",
+        primary: "gold",
+        secondary: "pink",
+        surface: "white",
+        ink: "navy",
+        displayFont: "outfit",
+        bodyFont: "outfit",
+        weight: 800,
+        radius: 14,
+        button: 999,
+        image: "learning",
+        layout: "template-a",
+        palette: ["#F6C042", "#FDE2E4", "#FFFFFF", "#1E293B"]
+      },
+      {
+        id: "b",
+        label: "B",
+        name: "Gold luminoso",
+        tone: "warm / centered / polished",
+        description: "Wash dorado, hero centrado e imagen contenida para una direccion luminosa.",
+        primary: "gold",
+        secondary: "pink",
+        surface: "white",
+        ink: "navy",
+        displayFont: "outfit",
+        bodyFont: "manrope",
+        weight: 300,
+        radius: 10,
+        button: 10,
+        image: "studio",
+        layout: "template-b",
+        palette: ["#FDF4DC", "#F6C042", "#FFF0F3", "#1E293B"]
+      },
+      {
+        id: "c",
+        label: "C",
+        name: "Capas de blanco",
+        tone: "sharp / editorial / direct",
+        description: "Capas blancas, botones rectos, imagen panoramica y FAQ horizontal.",
+        primary: "gold",
+        secondary: "pink",
+        surface: "white",
+        ink: "navy",
+        displayFont: "space",
+        bodyFont: "dm",
+        weight: 700,
+        radius: 0,
+        button: 0,
+        image: "editorial",
+        layout: "template-c",
+        palette: ["#FFFFFF", "#F8F9FA", "#F6C042", "#FFE5EC"]
+      },
+      {
+        id: "d",
+        label: "D",
+        name: "Crema pedagogica",
+        tone: "warm / organic / guided",
+        description: "Base crema, dusty rose para accion, imagen organica y FAQ asimetrico.",
+        primary: "rose",
+        secondary: "cream",
+        surface: "white",
+        ink: "taupe",
+        displayFont: "jakarta",
+        bodyFont: "outfit",
+        weight: 800,
+        radius: 16,
+        button: 999,
+        image: "learning",
+        layout: "template-d",
+        palette: ["#F3EFE3", "#EDD4CC", "#F8F9F3", "#3D3A37"]
+      },
+      {
+        id: "e",
+        label: "E",
+        name: "Rosa silencioso",
+        tone: "calm / centered / intimate",
+        description: "Rosa empolvado en hero, gradiente a crema y FAQ vertical con dots.",
+        primary: "rose",
+        secondary: "cream",
+        surface: "white",
+        ink: "taupe",
+        displayFont: "sora",
+        bodyFont: "manrope",
+        weight: 700,
+        radius: 16,
+        button: 999,
+        image: "studio",
+        layout: "template-e",
+        palette: ["#EDD4CC", "#F3EFE3", "#F8F9F3", "#736B66"]
+      },
+      {
+        id: "f",
+        label: "F",
+        name: "Beige editorial",
+        tone: "academic / structured / premium",
+        description: "Beige editorial, botones oscuros, layout horizontal e informacion numerada.",
+        primary: "taupe",
+        secondary: "beige",
+        surface: "cream",
+        ink: "taupe",
+        displayFont: "space",
+        bodyFont: "dm",
+        weight: 700,
+        radius: 0,
+        button: 0,
+        image: "editorial",
+        layout: "template-f",
+        palette: ["#EBE3D9", "#F8F9F3", "#3D3A37", "#736B66"]
+      }
+    ];
+
+    const state = {
+      template: "a",
+      primary: "gold",
+      secondary: "pink",
+      surface: "white",
+      ink: "navy",
+      displayFont: "outfit",
+      bodyFont: "outfit",
+      weight: 800,
+      radius: 14,
+      button: 999,
+      image: "learning"
+    };
+
+    const faq = [
+      ["Como se aplica?", "La identidad se prueba en hero, botones, inputs, cards y bloques de contenido."],
+      ["Que puedo cambiar?", "Template, color primario, color secundario, fuentes, peso, radios e imagen."],
+      ["Sirve para cliente?", "Si. La vista compara alternativas con suficiente contexto visual para decidir."],
+      ["Que se exporta?", "Un resumen de direccion visual con tokens principales y decisiones de UI."]
+    ];
+
+    function init() {
+      renderPresetList();
+      renderFontSelects();
+      renderColorChoices();
+      applyTemplate("a");
+      bindViewToggle();
+    }
+
+    function bindViewToggle() {
+      document.querySelectorAll("[data-view]").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach(item => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          if (button.dataset.view === "tokens") {
+            document.getElementById("tokensSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            document.querySelector(".hero-builder").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    function renderPresetList() {
+      const list = document.getElementById("presetList");
+      list.innerHTML = templates.map(template => `
+        <button class="preset-card" type="button" data-template="${template.id}" onclick="applyTemplate('${template.id}')">
+          <span class="preset-top">
+            <span class="preset-id">${template.label}</span>
+            <span class="preset-palette">
+              ${template.palette.map(color => `<span style="background:${color}"></span>`).join("")}
+            </span>
+          </span>
+          <strong>${template.name}</strong>
+          <p>${template.description}</p>
+        </button>
+      `).join("");
+    }
+
+    function renderFontSelects() {
+      const display = document.getElementById("displayFontSelect");
+      const body = document.getElementById("bodyFontSelect");
+      const options = Object.entries(fonts).map(([key, font]) => `<option value="${key}">${font.name}</option>`).join("");
+      display.innerHTML = options;
+      body.innerHTML = options;
+    }
+
+    function renderColorChoices() {
+      const primary = document.getElementById("primaryChoices");
+      const secondary = document.getElementById("secondaryChoices");
+      const surface = document.getElementById("surfaceChoices");
+      const ink = document.getElementById("inkChoices");
+      const choices = Object.entries(colors).map(([key, color]) => ({ key, ...color }));
+      primary.innerHTML = choices.map(color => `
+        <button class="swatch-choice" type="button" title="${color.name}" data-primary="${color.key}" style="--choice:${color.hex}" onclick="setPrimary('${color.key}')"></button>
+      `).join("");
+      secondary.innerHTML = choices.map(color => `
+        <button class="swatch-choice" type="button" title="${color.name}" data-secondary="${color.key}" style="--choice:${color.hex}" onclick="setSecondary('${color.key}')"></button>
+      `).join("");
+      surface.innerHTML = choices.map(color => `
+        <button class="swatch-choice" type="button" title="${color.name}" data-surface="${color.key}" style="--choice:${color.hex}" onclick="setSurface('${color.key}')"></button>
+      `).join("");
+      ink.innerHTML = choices.map(color => `
+        <button class="swatch-choice" type="button" title="${color.name}" data-ink="${color.key}" style="--choice:${color.hex}" onclick="setInk('${color.key}')"></button>
+      `).join("");
+    }
+
+    function applyTemplate(id) {
+      const template = templates.find(item => item.id === id);
+      if (!template) return;
+
+      state.template = template.id;
+      state.primary = template.primary;
+      state.secondary = template.secondary;
+      state.surface = template.surface;
+      state.ink = template.ink;
+      state.displayFont = template.displayFont;
+      state.bodyFont = template.bodyFont;
+      state.weight = template.weight;
+      state.radius = template.radius;
+      state.button = template.button;
+      state.image = template.image;
+
+      syncControls();
+      renderAll();
+    }
+
+    function syncControls() {
+      document.querySelectorAll(".preset-card").forEach(card => {
+        card.classList.toggle("is-active", card.dataset.template === state.template);
+      });
+      document.getElementById("displayFontSelect").value = state.displayFont;
+      document.getElementById("bodyFontSelect").value = state.bodyFont;
+      document.getElementById("weightRange").value = state.weight;
+      document.getElementById("radiusRange").value = state.radius;
+      document.getElementById("buttonStyleSelect").value = String(state.button);
+      document.getElementById("imageSelect").value = state.image;
+      updateChoiceStates();
+    }
+
+    function updateChoiceStates() {
+      document.querySelectorAll("[data-primary]").forEach(button => {
+        button.classList.toggle("is-active", button.dataset.primary === state.primary);
+      });
+      document.querySelectorAll("[data-secondary]").forEach(button => {
+        button.classList.toggle("is-active", button.dataset.secondary === state.secondary);
+      });
+      document.querySelectorAll("[data-surface]").forEach(button => {
+        button.classList.toggle("is-active", button.dataset.surface === state.surface);
+      });
+      document.querySelectorAll("[data-ink]").forEach(button => {
+        button.classList.toggle("is-active", button.dataset.ink === state.ink);
+      });
+    }
+
+    function renderAll() {
+      renderPreview();
+      applyVars();
+      renderLabels();
+    }
+
+    function applyVars() {
+      const root = document.documentElement;
+      const primary = colors[state.primary];
+      const secondary = colors[state.secondary];
+      const surface = colors[state.surface];
+      const ink = colors[state.ink];
+      const displayFont = fonts[state.displayFont];
+      const bodyFont = fonts[state.bodyFont];
+
+      const preview = document.getElementById("templatePreview");
+      root.style.setProperty("--display-font", displayFont.family);
+      root.style.setProperty("--body-font", bodyFont.family);
+      root.style.setProperty("--headline-weight", state.weight);
+      root.style.setProperty("--radius", `${state.radius}px`);
+      root.style.setProperty("--button-radius", `${state.button}px`);
+
+      if (preview) {
+        preview.style.setProperty("--primary", primary.hex);
+        preview.style.setProperty("--primary-text", primary.text);
+        preview.style.setProperty("--primary-soft", primary.soft);
+        preview.style.setProperty("--secondary", secondary.hex);
+        preview.style.setProperty("--secondary-soft", secondary.soft);
+        preview.style.setProperty("--surface", surface.hex);
+        preview.style.setProperty("--surface-2", surface.soft);
+        preview.style.setProperty("--ink", ink.hex);
+        preview.style.setProperty("--preview-muted", ink.hex);
+        preview.style.setProperty("--display-font", displayFont.family);
+        preview.style.setProperty("--body-font", bodyFont.family);
+        preview.style.setProperty("--headline-weight", state.weight);
+        preview.style.setProperty("--radius", `${state.radius}px`);
+        preview.style.setProperty("--button-radius", `${state.button}px`);
+      }
+    }
+
+    function renderPreview() {
+      const template = templates.find(item => item.id === state.template);
+      const image = imageMoods[state.image];
+      const faqs = faq.map((item, index) => `
+        <article class="faq-item ${template.id === "d" && index === 0 ? "featured" : ""}">
+          ${template.id === "f" ? `<span class="faq-number">0${index + 1}</span>` : ""}
+          <div>
+            <h3>${item[0]}</h3>
+            <p>${item[1]}</p>
+          </div>
+        </article>
+      `).join("");
+      const faqClass = template.id === "d" ? "faq-asym" : template.id === "e" ? "faq-list" : template.id === "f" ? "faq-numbered" : "faq-grid";
+      const primaryButtonClass = "preview-btn primary";
+
+      document.getElementById("templatePreview").className = template.layout;
+      document.getElementById("templatePreview").innerHTML = `
+        <nav class="preview-nav">
+          <div class="logo">${template.id === "f" ? "Instituto" : "Paleta"}</div>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Programas</a></li>
+            <li><a href="#">Metodo</a></li>
+          </ul>
+          <a class="${primaryButtonClass}" href="#">${template.id === "f" ? "Postular" : "Reservar"}</a>
+        </nav>
+        <section class="preview-hero">
+          <div class="preview-copy">
+            <div>
+              <h1>${headlineFor(template.id)}</h1>
+              <p>${copyFor(template.id)}</p>
+              <div class="preview-actions">
+                <a class="${primaryButtonClass}" href="#">${ctaFor(template.id)}</a>
+                <a class="preview-btn secondary" href="#">Ver enfoque</a>
+              </div>
+            </div>
+          </div>
+          <figure class="preview-image">
+            <img src="${image.hero}" alt="${image.alt}">
+          </figure>
+        </section>
+        <section class="preview-faq">
+          <h2>Preguntas frecuentes</h2>
+          <div class="${faqClass}">${faqs}</div>
+        </section>
+      `;
+    }
+
+    function headlineFor(id) {
+      const headlines = {
+        a: "Aprende ingles con confianza y ritmo real.",
+        b: "Una forma mas clara de empezar a hablar.",
+        c: "Hablemos mejor. Practiquemos mejor.",
+        d: "Aprende a tu ritmo con acompanamiento real.",
+        e: "Un espacio tranquilo para ganar fluidez.",
+        f: "Formacion seria para avanzar con metodo."
+      };
+      return headlines[id];
+    }
+
+    function copyFor(id) {
+      const copies = {
+        a: "Un sistema visual cercano, con energia suave y CTAs claros para invitar a la accion.",
+        b: "Una direccion luminosa y pulida para comunicar orden, optimismo y claridad.",
+        c: "Una alternativa mas editorial y directa, con estructura marcada y menos suavidad.",
+        d: "Una ruta calida y pedagogica que se siente acompanada, organica y profunda.",
+        e: "Un template mas sereno, ideal para sesiones, mentorias o servicios personales.",
+        f: "Un enfoque academico y premium, con mayor estructura y tono institucional."
+      };
+      return copies[id];
+    }
+
+    function ctaFor(id) {
+      return {
+        a: "Comenzar ahora",
+        b: "Agendar llamada",
+        c: "Empezar proyecto",
+        d: "Explorar programas",
+        e: "Reservar sesion",
+        f: "Ver programas"
+      }[id];
+    }
+
+    function renderLabels() {
+      const template = templates.find(item => item.id === state.template);
+      const primary = colors[state.primary];
+      const secondary = colors[state.secondary];
+      const surface = colors[state.surface];
+      const ink = colors[state.ink];
+      const displayFont = fonts[state.displayFont];
+      const bodyFont = fonts[state.bodyFont];
+
+      document.getElementById("activeTemplateName").textContent = template.name;
+      document.getElementById("activeDisplayName").textContent = displayFont.name;
+      document.getElementById("previewTitle").textContent = `Opcion ${template.label} - ${template.name}`;
+      document.getElementById("previewMeta").textContent = template.tone;
+      document.getElementById("primaryName").textContent = primary.name;
+      document.getElementById("secondaryName").textContent = secondary.name;
+      document.getElementById("surfaceName").textContent = surface.name;
+      document.getElementById("inkName").textContent = ink.name;
+      document.getElementById("fontName").textContent = displayFont.name;
+      document.getElementById("bodyFontName").textContent = bodyFont.name;
+      document.getElementById("weightValue").textContent = state.weight;
+      document.getElementById("radiusValue").textContent = `${state.radius}px`;
+      document.getElementById("buttonStyleValue").textContent = state.button === 999 ? "Pill" : state.button === 0 ? "Sharp" : "Soft";
+      document.getElementById("imageMoodValue").textContent = imageMoods[state.image].name;
+      document.getElementById("primaryHex").textContent = primary.hex;
+      document.getElementById("secondaryHex").textContent = secondary.hex;
+      document.getElementById("surfaceHex").textContent = surface.hex;
+      document.getElementById("inkHex").textContent = ink.hex;
+      document.getElementById("summaryPrimary").textContent = `${primary.name} · ${primary.hex}`;
+      document.getElementById("summarySecondary").textContent = `${secondary.name} · ${secondary.hex}`;
+      document.getElementById("summarySurface").textContent = `${surface.name} · ${surface.hex}`;
+      document.getElementById("summaryInk").textContent = `${ink.name} · ${ink.hex}`;
+      document.getElementById("summaryTemplate").textContent = `${template.label} - ${template.name}`;
+      document.getElementById("summaryPrimaryDot").style.setProperty("--dot", primary.hex);
+      document.getElementById("summarySecondaryDot").style.setProperty("--dot", secondary.hex);
+      document.getElementById("summarySurfaceDot").style.setProperty("--dot", surface.hex);
+      document.getElementById("summaryInkDot").style.setProperty("--dot", ink.hex);
+      document.getElementById("primaryToken").style.background = primary.hex;
+      document.getElementById("primaryToken").style.color = primary.text;
+      document.getElementById("secondaryToken").style.background = secondary.hex;
+      document.getElementById("secondaryToken").style.color = secondary.text;
+      document.getElementById("surfaceToken").style.background = surface.hex;
+      document.getElementById("surfaceToken").style.color = surface.text;
+      document.getElementById("inkToken").style.background = ink.hex;
+      document.getElementById("inkToken").style.color = ink.text;
+      document.getElementById("displayTypePreview").textContent = displayFont.name;
+      document.getElementById("bodyTypePreview").textContent = bodyFont.name;
+      document.getElementById("displayCategory").textContent = displayFont.category;
+      document.getElementById("bodyCategory").textContent = bodyFont.category;
+      document.getElementById("displayWeight").textContent = state.weight;
+      updateChoiceStates();
+    }
+
+    function setPrimary(key) {
+      state.primary = key;
+      renderAll();
+    }
+
+    function setSecondary(key) {
+      state.secondary = key;
+      renderAll();
+    }
+
+    function setSurface(key) {
+      state.surface = key;
+      renderAll();
+    }
+
+    function setInk(key) {
+      state.ink = key;
+      renderAll();
+    }
+
+    function setDisplayFont(key) {
+      state.displayFont = key;
+      renderAll();
+    }
+
+    function setBodyFont(key) {
+      state.bodyFont = key;
+      renderAll();
+    }
+
+    function setHeadlineWeight(value) {
+      state.weight = Number(value);
+      renderAll();
+    }
+
+    function setRadius(value) {
+      state.radius = Number(value);
+      renderAll();
+    }
+
+    function setButtonStyle(value) {
+      state.button = Number(value);
+      renderAll();
+    }
+
+    function setImageMood(value) {
+      state.image = value;
+      renderAll();
+    }
+
+    function rotatePrimary() {
+      const keys = Object.keys(colors);
+      const next = (keys.indexOf(state.primary) + 1) % keys.length;
+      state.primary = keys[next];
+      renderAll();
+    }
+
+    function randomizePreset() {
+      const next = templates[Math.floor(Math.random() * templates.length)];
+      applyTemplate(next.id);
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+    }
+
+    function copySummary() {
+      const template = templates.find(item => item.id === state.template);
+      const primary = colors[state.primary];
+      const secondary = colors[state.secondary];
+      const surface = colors[state.surface];
+      const ink = colors[state.ink];
+      const displayFont = fonts[state.displayFont];
+      const bodyFont = fonts[state.bodyFont];
+      const summary = `Template: ${template.label} - ${template.name}\nNivel 1 accion: ${primary.name} ${primary.hex}\nNivel 2 base: ${secondary.name} ${secondary.hex}\nNivel 3 superficie: ${surface.name} ${surface.hex}\nNivel 4 tinta: ${ink.name} ${ink.hex}\nDisplay: ${displayFont.name} (${state.weight})\nBody: ${bodyFont.name}\nRadius: ${state.radius}px\nButton: ${state.button === 999 ? "Pill" : state.button === 0 ? "Sharp" : "Soft"}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(summary);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exploración de paleta visual para marca personal de profesora de inglés — 6 direcciones de diseño.">
+  <meta property="og:title" content="Exploración de Paleta - 6 Direcciones">
+  <meta property="og:description" content="Opciones de diseño visual para posicionar tu marca como profesora de inglés.">
+  <meta property="og:type" content="website">
+  <title>Exploración de Paleta - 6 Direcciones</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       TOKENS GLOBALES
+       ======================================== */
+    :root {
+      --white:          #F8F9FA;
+      --white-pure:     #FFFFFF;
+      --navy-primary:   #1E293B;
+      --navy-secondary: #111827;
+      --pink-light:     #FDE2E4;
+      --pink-soft:      #FFE5EC;
+      --gray-medium:    #596066;
+      --gray-light:     #E5E7EB;
+      --accent:         #F6C042;
+      --accent-text:    #866514;
+
+      /* tonos derivados para profundidad sin oscuridad */
+      --accent-soft:    #FDF4DC;
+      --accent-wash:    #FEF9EE;
+      --pink-whisper:   #FFF0F3;
+      --pink-mist:      #FFF7F8;
+
+      /* PALETA 2 — Crema / Rosa empolvado */
+      --cream-base:     #F3EFE3;
+      --cream-card:     #F8F9F3;
+      --beige:          #EBE3D9;
+      --dusty-rose:     #EDD4CC;
+      --dusty-muted:    #DBC8C2;
+      --warm-gray:      #BCB9B6;
+      --warm-gray-lt:   #D4D2D0;
+      --taupe:          #736B66;
+      --text-warm:      #524C47;
+      --text-deep:      #3D3A37;
+
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-display);
+      color: var(--navy-primary);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    /* ========================================
+       SELECTOR DE OPCIONES (switcher fijo)
+       ======================================== */
+    .option-switcher {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 14px 24px;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--gray-light);
+      backdrop-filter: blur(12px);
+    }
+
+    .option-switcher span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--gray-medium);
+      margin-right: 20px;
+    }
+
+    .option-switcher a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--gray-medium);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-pill);
+      transition: all .2s ease;
+    }
+
+    .option-switcher a:hover,
+    .option-switcher a:focus {
+      color: var(--navy-primary);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-switcher a.active {
+      color: var(--navy-secondary);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ========================================
+       CONTENEDOR DE CADA OPCIÓN
+       ======================================== */
+    .option-block {
+      scroll-margin-top: 64px;
+      padding-top: 80px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 40px 48px 24px;
+    }
+
+    .option-label h2 {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--navy-primary);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .option-label p {
+      font-size: 13px;
+      color: var(--gray-medium);
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    .option-frame {
+      margin: 0 32px 80px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray-light);
+    }
+
+    .option-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gray-light), transparent);
+      margin: 0 48px;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN A — "Aire rosa"
+       Pink-light como superficie del hero. White-pure para contenido.
+       Gold solo en CTAs e interacción. Capas de blanco/rosa.
+       Split hero asimétrico. FAQ en grid sobre blanco puro.
+       Radii suaves (14px). Sombras tintadas en rosa.
+       ==================================================================== */
+
+    .a-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--white-pure);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .a-nav .logo {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+    }
+
+    .a-nav .logo i {
+      color: var(--accent-text);
+      font-style: normal;
+    }
+
+    .a-nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .a-nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-primary);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .a-nav ul li a:hover { color: var(--accent-text); }
+
+    .a-nav .cta-nav {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: var(--navy-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .a-nav .cta-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(246,192,66,.25);
+    }
+
+    /* Hero A - split asimétrico sobre rosa */
+    .a-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: 500px;
+      background: var(--pink-light);
+    }
+
+    .a-hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 56px 64px 48px;
+    }
+
+    .a-hero-content h1 {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+
+    .a-hero-content h1 .highlight {
+      color: var(--accent-text);
+    }
+
+    .a-hero-content p {
+      font-size: 16px;
+      color: var(--gray-medium);
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 32px;
+    }
+
+    .a-hero-ctas {
+      display: flex;
+      gap: 12px;
+    }
+
+    .a-hero-ctas .btn-primary {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--navy-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .a-hero-ctas .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(246,192,66,.3);
+    }
+
+    .a-hero-ctas .btn-secondary {
+      padding: 14px 28px;
+      background: var(--white-pure);
+      color: var(--navy-primary);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .a-hero-ctas .btn-secondary:hover { border-color: var(--navy-primary); }
+
+    .a-hero-visual {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a-hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .a-hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--pink-light), transparent 30%);
+      pointer-events: none;
+    }
+
+    /* FAQ A - fondo blanco, tarjetas con sombra rosa */
+    .a-faq {
+      background: var(--white-pure);
+      padding: 72px 48px;
+    }
+
+    .a-faq h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+      margin-bottom: 40px;
+    }
+
+    .a-faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 960px;
+    }
+
+    .a-faq-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      border: 1px solid transparent;
+      box-shadow: 0 2px 12px rgba(253,226,228,.4);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .a-faq-item:hover {
+      border-color: var(--pink-light);
+      box-shadow: 0 4px 20px rgba(253,226,228,.6);
+    }
+
+    .a-faq-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-primary);
+      margin-bottom: 8px;
+    }
+
+    .a-faq-item p {
+      font-size: 14px;
+      color: var(--gray-medium);
+      line-height: 1.55;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN B — "Gold luminoso"
+       Gold como wash de fondo en el hero (sutil).
+       White puro para nav y FAQ. Rosa como acento secundario.
+       Hero centrado con imagen debajo, fondo gold-wash.
+       Radii medios (8px). Tipografía light+bold en hero.
+       ==================================================================== */
+
+    .b-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--white-pure);
+    }
+
+    .b-nav .logo {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+    }
+
+    .b-nav .logo i {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: 1px;
+      vertical-align: super;
+    }
+
+    .b-nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .b-nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-primary);
+      text-decoration: none;
+      opacity: .6;
+      transition: opacity .2s;
+    }
+
+    .b-nav ul li a:hover { opacity: 1; }
+
+    .b-nav .cta-nav {
+      padding: 8px 20px;
+      background: var(--accent-soft);
+      color: var(--navy-primary);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 1px solid rgba(246,192,66,.3);
+      transition: all .2s;
+    }
+
+    .b-nav .cta-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--navy-secondary);
+    }
+
+    /* Hero B - centrado sobre gold-wash */
+    .b-hero {
+      background: linear-gradient(180deg, var(--accent-wash) 0%, var(--accent-soft) 40%, var(--white-pure) 100%);
+      padding: 80px 48px 64px;
+      text-align: center;
+    }
+
+    .b-hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .b-hero h1 {
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 300;
+      color: var(--navy-primary);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+
+    .b-hero h1 strong {
+      font-weight: 800;
+    }
+
+    .b-hero p {
+      font-size: 17px;
+      color: var(--gray-medium);
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto 36px;
+    }
+
+    .b-hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .b-hero-ctas .btn-primary {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--navy-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .b-hero-ctas .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(246,192,66,.28);
+    }
+
+    .b-hero-ctas .btn-secondary {
+      padding: 14px 28px;
+      background: var(--white-pure);
+      color: var(--navy-primary);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+
+    .b-hero-ctas .btn-secondary:hover { border-color: var(--accent); }
+
+    .b-hero-image {
+      margin-top: 48px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 12px 48px rgba(30,41,59,.08), 0 2px 8px rgba(30,41,59,.04);
+    }
+
+    .b-hero-image img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    /* FAQ B - fondo rosa-whisper, tarjetas con borde izquierdo gold */
+    .b-faq {
+      background: var(--pink-whisper);
+      padding: 72px 48px;
+    }
+
+    .b-faq h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+      margin-bottom: 40px;
+    }
+
+    .b-faq-list {
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .b-faq-item {
+      padding: 20px 24px;
+      background: var(--white-pure);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(30,41,59,.03);
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+
+    .b-faq-item:hover {
+      background: var(--accent-wash);
+      border-color: var(--accent-soft);
+      box-shadow: 0 4px 16px rgba(246,192,66,.1);
+    }
+
+    .b-faq-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-primary);
+      margin-bottom: 6px;
+    }
+
+    .b-faq-item p {
+      font-size: 14px;
+      color: var(--gray-medium);
+      line-height: 1.55;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN C — "Capas de blanco"
+       Juega con la diferencia entre --white y --white-pure.
+       Pink-soft como sección de corte. Gold agresivo, radius 0.
+       Hero con imagen panorámica. FAQ en scroll horizontal.
+       Uppercase en interacciones. Separadores gold.
+       ==================================================================== */
+
+    .c-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--white-pure);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .c-nav .logo {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+    }
+
+    .c-nav .logo i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 0;
+      margin-left: 2px;
+      vertical-align: super;
+      font-style: normal;
+    }
+
+    .c-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .c-nav ul li a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: color .2s;
+    }
+
+    .c-nav ul li a:hover { color: var(--accent-text); }
+
+    .c-nav .cta-nav {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: var(--navy-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-radius: 0;
+      text-decoration: none;
+      transition: box-shadow .15s, transform .15s;
+    }
+
+    .c-nav .cta-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(246,192,66,.3);
+    }
+
+    /* Hero C - full width, imagen panorámica con padding */
+    .c-hero {
+      background: var(--white);
+      padding: 56px 48px 0;
+    }
+
+    .c-hero-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .c-hero-top h1 {
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.06;
+      letter-spacing: -.03em;
+    }
+
+    .c-hero-top h1 .highlight {
+      color: var(--accent-text);
+    }
+
+    .c-hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 4px;
+    }
+
+    .c-hero-right p {
+      font-size: 15px;
+      color: var(--gray-medium);
+      line-height: 1.6;
+      max-width: 380px;
+    }
+
+    .c-hero-ctas {
+      display: flex;
+      gap: 12px;
+    }
+
+    .c-hero-ctas .btn-primary {
+      padding: 14px 32px;
+      background: var(--accent);
+      color: var(--navy-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border-radius: 0;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .c-hero-ctas .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(246,192,66,.3);
+    }
+
+    .c-hero-ctas .btn-ghost {
+      padding: 14px 24px;
+      background: transparent;
+      color: var(--navy-primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border: 2px solid var(--gray-light);
+      border-radius: 0;
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+
+    .c-hero-ctas .btn-ghost:hover { border-color: var(--accent); }
+
+    .c-hero-img {
+      width: 100%;
+      aspect-ratio: 21/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* FAQ C - pink-soft background, horizontal scroll cards con bordes duros */
+    .c-faq {
+      background: var(--pink-soft);
+      padding: 72px 48px;
+    }
+
+    .c-faq-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      max-width: 960px;
+    }
+
+    .c-faq h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy-primary);
+      letter-spacing: -.02em;
+    }
+
+    .c-faq-header span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-medium);
+    }
+
+    .c-faq-scroll {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--pink-light);
+    }
+
+    .c-faq-card {
+      min-width: 260px;
+      max-width: 280px;
+      flex-shrink: 0;
+      padding: 28px 24px;
+      background: var(--white-pure);
+      border-right: 1px solid var(--gray-light);
+    }
+
+    .c-faq-card:last-child { border-right: none; }
+
+    .c-faq-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin-bottom: 12px;
+    }
+
+    .c-faq-card p {
+      font-size: 13px;
+      color: var(--gray-medium);
+      line-height: 1.6;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN D — "Crema pedagógica"
+       Cream-base como fondo. Dusty-rose en CTAs pill.
+       Hero split con imagen recortada en blob.
+       FAQ en grid asimétrico (1 grande + 2 chicos).
+       Radii pill en botones, 16px en cards.
+       Vibe: academia femenina, terapéutica, cálida.
+       ==================================================================== */
+
+    .d-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--cream-card);
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .d-nav .logo {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-deep);
+      letter-spacing: -.01em;
+    }
+
+    .d-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .d-nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-warm);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .d-nav ul li a:hover { color: var(--text-deep); }
+
+    .d-nav .cta-nav {
+      padding: 8px 22px;
+      background: var(--dusty-rose);
+      color: var(--text-deep);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .d-nav .cta-nav:hover {
+      background: var(--dusty-muted);
+      transform: translateY(-1px);
+    }
+
+    /* Hero D — split con imagen orgánica */
+    .d-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      background: var(--cream-base);
+      overflow: hidden;
+    }
+
+    .d-hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 48px;
+    }
+
+    .d-hero-content h1 {
+      font-size: clamp(30px, 3.6vw, 46px);
+      font-weight: 800;
+      color: var(--text-deep);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+
+    .d-hero-content h1 .rose {
+      color: var(--dusty-rose);
+    }
+
+    .d-hero-content p {
+      font-size: 15px;
+      color: var(--text-warm);
+      line-height: 1.65;
+      max-width: 380px;
+      margin-bottom: 28px;
+    }
+
+    .d-hero-ctas {
+      display: flex;
+      gap: 12px;
+    }
+
+    .d-hero-ctas .btn-primary {
+      padding: 13px 28px;
+      background: var(--dusty-rose);
+      color: var(--text-deep);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .d-hero-ctas .btn-primary:hover {
+      background: var(--dusty-muted);
+      transform: translateY(-1px);
+    }
+
+    .d-hero-ctas .btn-secondary {
+      padding: 13px 28px;
+      background: var(--cream-card);
+      color: var(--text-warm);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--warm-gray-lt);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+
+    .d-hero-ctas .btn-secondary:hover { border-color: var(--dusty-rose); }
+
+    .d-hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .d-hero-visual img {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      border-radius: 48% 52% 40% 60% / 45% 55% 45% 55%;
+      box-shadow: 0 12px 40px rgba(86,83,80,.08);
+    }
+
+    /* FAQ D — grid asimétrico */
+    .d-faq {
+      background: var(--cream-card);
+      padding: 72px 48px;
+    }
+
+    .d-faq h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-deep);
+      letter-spacing: -.02em;
+      margin-bottom: 36px;
+    }
+
+    .d-faq-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-rows: auto auto;
+      gap: 14px;
+      max-width: 860px;
+    }
+
+    .d-faq-item {
+      background: var(--cream-base);
+      border-radius: 16px;
+      padding: 24px 26px;
+      border: 1px solid var(--beige);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .d-faq-item:hover {
+      border-color: var(--dusty-rose);
+      box-shadow: 0 4px 16px rgba(237,212,204,.25);
+    }
+
+    .d-faq-item.featured {
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--dusty-rose);
+      border-color: transparent;
+    }
+
+    .d-faq-item.featured h3 { color: var(--text-deep); }
+    .d-faq-item.featured p { color: var(--text-warm); }
+
+    .d-faq-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-deep);
+      margin-bottom: 8px;
+    }
+
+    .d-faq-item p {
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN E — "Rosa silencioso"
+       Dusty-rose como hero surface (sutil, no saturado).
+       Cream-card para FAQ. Beige como separadores.
+       Hero centrado editorial, tipografía light/bold.
+       FAQ en lista vertical con indicador taupe.
+       Radii 12px. Vibe: consultora, wellness, psicología.
+       ==================================================================== */
+
+    .e-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--dusty-rose);
+    }
+
+    .e-nav .logo {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-deep);
+      letter-spacing: -.01em;
+    }
+
+    .e-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .e-nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-warm);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .e-nav ul li a:hover { color: var(--text-deep); }
+
+    .e-nav .cta-nav {
+      padding: 8px 20px;
+      background: var(--cream-card);
+      color: var(--text-deep);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid var(--beige);
+      transition: background .2s, transform .15s;
+    }
+
+    .e-nav .cta-nav:hover {
+      background: var(--cream-base);
+      transform: translateY(-1px);
+    }
+
+    /* Hero E — centrado sobre rosa empolvado */
+    .e-hero {
+      background: linear-gradient(180deg, var(--dusty-rose) 0%, var(--dusty-muted) 60%, var(--cream-base) 100%);
+      padding: 80px 48px 64px;
+      text-align: center;
+    }
+
+    .e-hero-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .e-hero h1 {
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 300;
+      color: var(--text-deep);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 18px;
+    }
+
+    .e-hero h1 strong {
+      font-weight: 800;
+    }
+
+    .e-hero p {
+      font-size: 16px;
+      color: var(--text-warm);
+      line-height: 1.65;
+      max-width: 440px;
+      margin: 0 auto 32px;
+    }
+
+    .e-hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .e-hero-ctas .btn-primary {
+      padding: 13px 28px;
+      background: var(--cream-card);
+      color: var(--text-deep);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(86,83,80,.06);
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .e-hero-ctas .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(86,83,80,.1);
+    }
+
+    .e-hero-ctas .btn-secondary {
+      padding: 13px 28px;
+      background: transparent;
+      color: var(--text-deep);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--taupe);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+
+    .e-hero-ctas .btn-secondary:hover { border-color: var(--text-deep); }
+
+    .e-hero-image {
+      margin-top: 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 16px 56px rgba(86,83,80,.1), 0 2px 6px rgba(86,83,80,.04);
+    }
+
+    .e-hero-image img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    /* FAQ E — fondo crema, lista vertical con dot taupe */
+    .e-faq {
+      background: var(--cream-card);
+      padding: 72px 48px;
+    }
+
+    .e-faq h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-deep);
+      letter-spacing: -.02em;
+      margin-bottom: 36px;
+    }
+
+    .e-faq-list {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .e-faq-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .e-faq-item:last-child { border-bottom: none; }
+
+    .e-faq-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dusty-rose);
+      margin-top: 6px;
+    }
+
+    .e-faq-item:hover .e-faq-dot {
+      background: var(--taupe);
+    }
+
+    .e-faq-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-deep);
+      margin-bottom: 4px;
+    }
+
+    .e-faq-item p {
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+
+
+    /* ====================================================================
+       OPCIÓN F — "Beige editorial"
+       Beige como hero. Cream-card para FAQ.
+       Dusty-rose solo como líneas y hover.
+       Hero con headline grande + imagen panorámica.
+       FAQ en 2 columnas con números taupe.
+       Radii 0 (editorial, serio). Vibe: revista, educación formal.
+       ==================================================================== */
+
+    .f-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--cream-card);
+      border-bottom: 1px solid var(--warm-gray-lt);
+    }
+
+    .f-nav .logo {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-deep);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .f-nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .f-nav ul li a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-warm);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+
+    .f-nav ul li a:hover { color: var(--text-deep); }
+
+    .f-nav .cta-nav {
+      padding: 8px 20px;
+      background: var(--text-deep);
+      color: var(--cream-card);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-radius: 0;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .f-nav .cta-nav:hover {
+      background: var(--text-warm);
+      transform: translateY(-1px);
+    }
+
+    /* Hero F — headline grande + imagen panorámica */
+    .f-hero {
+      background: var(--beige);
+      padding: 64px 48px 0;
+    }
+
+    .f-hero-top {
+      max-width: 900px;
+      margin-bottom: 40px;
+    }
+
+    .f-hero-top h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      color: var(--text-deep);
+      line-height: 1.04;
+      letter-spacing: -.03em;
+      margin-bottom: 24px;
+    }
+
+    .f-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .f-hero-meta p {
+      font-size: 15px;
+      color: var(--text-warm);
+      line-height: 1.6;
+      max-width: 360px;
+    }
+
+    .f-hero-meta .btn-primary {
+      padding: 13px 28px;
+      background: var(--text-deep);
+      color: var(--cream-card);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-radius: 0;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, transform .15s;
+    }
+
+    .f-hero-meta .btn-primary:hover {
+      background: var(--text-warm);
+      transform: translateY(-1px);
+    }
+
+    .f-hero-img {
+      width: 100%;
+      aspect-ratio: 21/8;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* FAQ F — 2 columnas con números taupe */
+    .f-faq {
+      background: var(--cream-card);
+      padding: 72px 48px;
+      border-top: 1px solid var(--beige);
+    }
+
+    .f-faq h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-deep);
+      letter-spacing: -.02em;
+      margin-bottom: 40px;
+    }
+
+    .f-faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 880px;
+    }
+
+    .f-faq-item {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--warm-gray-lt);
+      border-right: 1px solid var(--warm-gray-lt);
+      transition: background .2s;
+    }
+
+    .f-faq-item:nth-child(even) { border-right: none; }
+    .f-faq-item:nth-last-child(-n+2) { border-bottom: none; }
+
+    .f-faq-item:hover {
+      background: var(--cream-base);
+    }
+
+    .f-faq-num {
+      display: none;
+    }
+
+    .f-faq-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-deep);
+      margin-bottom: 6px;
+    }
+
+    .f-faq-item p {
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 768px) {
+      .option-frame { margin: 0 12px 48px; border-radius: 6px; }
+      .option-label { padding: 32px 20px 16px; flex-wrap: wrap; }
+
+      .a-nav, .b-nav, .c-nav { padding: 0 20px; }
+      .a-nav ul, .b-nav ul, .c-nav ul { display: none; }
+
+      .a-hero { grid-template-columns: 1fr; }
+      .a-hero-content { padding: 48px 24px; }
+      .a-hero-visual { min-height: 240px; }
+      .a-faq { padding: 48px 24px; }
+      .a-faq-grid { grid-template-columns: 1fr; }
+
+      .b-hero { padding: 56px 24px 48px; }
+      .b-faq { padding: 48px 24px; }
+
+      .c-hero { padding: 40px 24px 0; }
+      .c-hero-top { grid-template-columns: 1fr; gap: 24px; }
+      .c-faq { padding: 48px 24px; }
+      .c-faq-header { flex-direction: column; gap: 8px; }
+
+      .d-nav, .e-nav, .f-nav { padding: 0 20px; }
+      .d-nav ul, .e-nav ul, .f-nav ul { display: none; }
+      .d-hero { grid-template-columns: 1fr; }
+      .d-hero-content { padding: 48px 24px; }
+      .d-hero-visual { padding: 0 24px 32px; }
+      .d-faq { padding: 48px 24px; }
+      .d-faq-grid { grid-template-columns: 1fr; }
+      .d-faq-item.featured { grid-row: span 1; }
+
+      .e-hero { padding: 56px 24px 48px; }
+      .e-faq { padding: 48px 24px; }
+
+      .f-hero { padding: 48px 24px 0; }
+      .f-hero-meta { flex-direction: column; gap: 16px; }
+      .f-faq { padding: 48px 24px; }
+      .f-faq-grid { grid-template-columns: 1fr; }
+      .f-faq-item { border-right: none !important; }
+
+      .option-switcher { gap: 4px; padding: 10px 12px; flex-wrap: wrap; }
+      .option-switcher span { display: none; }
+      .option-switcher a { padding: 10px 14px; font-size: 10px; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    /* ========================================
+       REDUCED MOTION
+       ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Switcher fijo -->
+  <nav class="option-switcher" aria-label="Selector de opciones de paleta">
+    <span>Paleta</span>
+    <a href="#opcion-a" class="active">A - Aire rosa</a>
+    <a href="#opcion-b">B - Gold luminoso</a>
+    <a href="#opcion-c">C - Capas de blanco</a>
+    <a href="#opcion-d">D - Crema pedagógica</a>
+    <a href="#opcion-e">E - Rosa silencioso</a>
+    <a href="#opcion-f">F - Beige editorial</a>
+    <a href="builder.html" style="margin-left:12px;background:var(--navy-primary);color:var(--white-pure);border-color:var(--navy-primary)">Builder</a>
+  </nav>
+
+  <main>
+
+  <!-- =============================================
+       OPCIÓN A — AIRE ROSA
+       Pink-light como hero. White-pure base.
+       Gold en CTAs. Sombras tintadas en rosa.
+       Split hero asimétrico. Radii suaves.
+       ============================================= -->
+  <section class="option-block" id="opcion-a">
+    <div class="option-label">
+      <h2>Opción A</h2>
+      <p>Rosa claro como superficie del hero, blanco puro debajo. Gold concentrado en CTAs. Sombras con tinte rosa. Bordes suaves.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="a-nav">
+        <div class="logo">marca<i>.</i></div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Reservar</a>
+      </nav>
+
+      <section class="a-hero">
+        <div class="a-hero-content">
+          <h1>Diseño que conecta con <span class="highlight">quien importa</span></h1>
+          <p>Construimos experiencias que no necesitan explicación. Claras, directas, memorables.</p>
+          <div class="a-hero-ctas">
+            <a href="#" class="btn-primary">Comenzar ahora</a>
+            <a href="#" class="btn-secondary">Ver proyectos</a>
+          </div>
+        </div>
+        <div class="a-hero-visual">
+          <img src="https://picsum.photos/seed/paleta-warm-studio/800/600" alt="Espacio de trabajo creativo con luz natural" loading="lazy" onerror="this.style.background='var(--pink-light)';this.alt='Imagen no disponible'">
+        </div>
+      </section>
+
+      <section class="a-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="a-faq-grid">
+          <div class="a-faq-item">
+            <h3>Cuánto toma un proyecto típico?</h3>
+            <p>Entre 4 y 8 semanas dependiendo del alcance. Siempre con entregas parciales cada viernes.</p>
+          </div>
+          <div class="a-faq-item">
+            <h3>Trabajan con startups?</h3>
+            <p>Sí. Tenemos un formato reducido pensado para equipos que necesitan moverse rápido sin perder calidad.</p>
+          </div>
+          <div class="a-faq-item">
+            <h3>Qué incluye el entregable?</h3>
+            <p>Diseño en Figma, sistema de componentes, guía de estilo y handoff listo para desarrollo.</p>
+          </div>
+          <div class="a-faq-item">
+            <h3>Puedo pedir cambios después?</h3>
+            <p>Incluimos dos rondas de revisión. Cambios adicionales se cotizan por hora.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="option-divider"></div>
+
+  <!-- =============================================
+       OPCIÓN B — GOLD LUMINOSO
+       Gradiente gold-wash en hero (sutil, luminoso).
+       Rosa como acento de sección FAQ.
+       Tipografía light + bold en hero.
+       Radii medios (8px).
+       ============================================= -->
+  <section class="option-block" id="opcion-b">
+    <div class="option-label">
+      <h2>Opción B</h2>
+      <p>Gradiente gold-wash en el hero. Rosa whisper en FAQ. Tipografía light con palabras bold para contraste de pesos.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="b-nav">
+        <div class="logo">marca<i></i></div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Contacto</a>
+      </nav>
+
+      <section class="b-hero">
+        <div class="b-hero-inner">
+          <h1>Lo simple es lo que <strong>perdura</strong></h1>
+          <p>No perseguimos tendencias. Diseñamos sistemas que funcionan hoy y siguen funcionando mañana.</p>
+          <div class="b-hero-ctas">
+            <a href="#" class="btn-primary">Ver cómo trabajamos</a>
+            <a href="#" class="btn-secondary">Agendar llamada</a>
+          </div>
+        </div>
+        <div class="b-hero-image">
+          <img src="https://picsum.photos/seed/paleta-minimal-light/1200/540" alt="Composición minimalista sobre fondo claro" loading="lazy" onerror="this.style.background='var(--accent-wash)';this.alt='Imagen no disponible'">
+        </div>
+      </section>
+
+      <section class="b-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="b-faq-list">
+          <div class="b-faq-item">
+            <h3>Ofrecen mantenimiento post-lanzamiento?</h3>
+            <p>Sí. Planes mensuales con soporte prioritario y actualizaciones de contenido incluidas.</p>
+          </div>
+          <div class="b-faq-item">
+            <h3>Qué tecnologías usan?</h3>
+            <p>Next.js, Tailwind, Figma para diseño. Nos adaptamos al stack del cliente cuando tiene sentido.</p>
+          </div>
+          <div class="b-faq-item">
+            <h3>Cuál es la inversión mínima?</h3>
+            <p>Nuestros proyectos arrancan desde un landing page simple. Cotizamos según complejidad real, no por página.</p>
+          </div>
+          <div class="b-faq-item">
+            <h3>Tienen disponibilidad ahora?</h3>
+            <p>Aceptamos un máximo de 3 proyectos simultáneos. Agenda una llamada para confirmar espacio.</p>
+          </div>
+          <div class="b-faq-item">
+            <h3>Trabajan de forma remota?</h3>
+            <p>100% remoto. Coordinamos por Slack y hacemos check-ins semanales por video.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="option-divider"></div>
+
+  <!-- =============================================
+       OPCIÓN C — CAPAS DE BLANCO
+       --white vs --white-pure para profundidad.
+       Pink-soft en FAQ. Gold agresivo, radius 0.
+       Hero con imagen panorámica debajo del copy.
+       ============================================= -->
+  <section class="option-block" id="opcion-c">
+    <div class="option-label">
+      <h2>Opción C</h2>
+      <p>Capas de blanco para profundidad. Pink-soft en FAQ. Gold agresivo, sin bordes redondeados. Imagen panorámica en hero.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="c-nav">
+        <div class="logo">marca<i></i></div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Reservar</a>
+      </nav>
+
+      <section class="c-hero">
+        <div class="c-hero-top">
+          <h1>Hacemos marcas que no piden <span class="highlight">permiso</span></h1>
+          <div class="c-hero-right">
+            <p>Branding, producto digital y comunicación visual para quienes quieren ser recordados.</p>
+            <div class="c-hero-ctas">
+              <a href="#" class="btn-primary">Empezar proyecto</a>
+              <a href="#" class="btn-ghost">Portafolio</a>
+            </div>
+          </div>
+        </div>
+        <img class="c-hero-img" src="https://picsum.photos/seed/paleta-panoramic-arch/1400/500" alt="Composición arquitectónica panorámica" loading="lazy" onerror="this.style.background='var(--gray-light)';this.alt='Imagen no disponible'">
+      </section>
+
+      <section class="c-faq">
+        <div class="c-faq-header">
+          <h2>Preguntas frecuentes</h2>
+          <span>Desliza para ver más</span>
+        </div>
+        <div class="c-faq-scroll">
+          <div class="c-faq-card">
+            <h3>Cómo es el proceso?</h3>
+            <p>Discovery, concepto, diseño, iteración, entrega. Cada fase tiene aprobación antes de avanzar.</p>
+          </div>
+          <div class="c-faq-card">
+            <h3>Hacen desarrollo?</h3>
+            <p>Sí. Front-end completo. Diseño e implementación en un solo flujo integrado.</p>
+          </div>
+          <div class="c-faq-card">
+            <h3>En cuánto tiempo?</h3>
+            <p>Landing pages en 3 semanas. Sitios completos entre 6 y 10 semanas según alcance.</p>
+          </div>
+          <div class="c-faq-card">
+            <h3>Qué necesito?</h3>
+            <p>Un brief claro y ganas de hacer algo distinto. Nosotros guiamos el resto del camino.</p>
+          </div>
+          <div class="c-faq-card">
+            <h3>Proyectos internacionales?</h3>
+            <p>Trabajamos con clientes en toda Latinoamérica y España. Sin problema de zona horaria.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="option-divider"></div>
+
+  <!-- =============================================
+       OPCIÓN D — CREMA PEDAGÓGICA
+       Cream-base hero. Dusty-rose pill CTAs.
+       Imagen con forma orgánica (blob).
+       FAQ en grid asimétrico. Radii suaves + pill.
+       ============================================= -->
+  <section class="option-block" id="opcion-d">
+    <div class="option-label">
+      <h2>Opción D</h2>
+      <p>Crema cálido como base. Rosa empolvado solo en CTAs y acentos. Imagen orgánica con blob. FAQ en grid asimétrico con tarjeta destacada rosa.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="d-nav">
+        <div class="logo">estudio</div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Programas</a></li>
+          <li><a href="#">Equipo</a></li>
+          <li><a href="#">Recursos</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Inscribirme</a>
+      </nav>
+
+      <section class="d-hero">
+        <div class="d-hero-content">
+          <h1>Aprende a tu ritmo, con acompañamiento <span class="rose">real</span></h1>
+          <p>Formación online pensada para quienes buscan profundidad sin rigidez. Grupos reducidos, mentorías semanales.</p>
+          <div class="d-hero-ctas">
+            <a href="#" class="btn-primary">Explorar programas</a>
+            <a href="#" class="btn-secondary">Conocer el método</a>
+          </div>
+        </div>
+        <div class="d-hero-visual">
+          <img src="https://picsum.photos/seed/crema-organic-learn/500/625" alt="Espacio de aprendizaje cálido e íntimo" loading="lazy" onerror="this.style.background='var(--cream-base)';this.alt='Imagen no disponible'">
+        </div>
+      </section>
+
+      <section class="d-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="d-faq-grid">
+          <div class="d-faq-item featured">
+            <h3>Necesito experiencia previa?</h3>
+            <p>No. Cada programa parte de lo esencial y avanza según tu propio proceso. No hay requisitos previos formales.</p>
+          </div>
+          <div class="d-faq-item">
+            <h3>Cuánto duran los programas?</h3>
+            <p>Entre 6 y 12 semanas con encuentros semanales en vivo y material asincrónico complementario.</p>
+          </div>
+          <div class="d-faq-item">
+            <h3>Hay certificación?</h3>
+            <p>Sí. Al completar el programa recibes un certificado digital con validación profesional.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="option-divider"></div>
+
+  <!-- =============================================
+       OPCIÓN E — ROSA SILENCIOSO
+       Dusty-rose como hero surface (gradiente sutil).
+       Cream-card para FAQ. Taupe en detalles.
+       Hero centrado editorial. FAQ lista con dots.
+       ============================================= -->
+  <section class="option-block" id="opcion-e">
+    <div class="option-label">
+      <h2>Opción E</h2>
+      <p>Rosa empolvado como superficie hero con gradiente hacia crema. Cream-card en FAQ. Lista vertical con indicadores de punto rosa.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="e-nav">
+        <div class="logo">espacio</div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Sesiones</a></li>
+          <li><a href="#">Sobre mí</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Agendar</a>
+      </nav>
+
+      <section class="e-hero">
+        <div class="e-hero-inner">
+          <h1>Tu proceso merece <strong>atención</strong></h1>
+          <p>Acompañamiento terapéutico online con enfoque integrativo. Un espacio seguro para explorar y crecer.</p>
+          <div class="e-hero-ctas">
+            <a href="#" class="btn-primary">Reservar primera sesión</a>
+            <a href="#" class="btn-secondary">Conocer enfoque</a>
+          </div>
+        </div>
+        <div class="e-hero-image">
+          <img src="https://picsum.photos/seed/rosa-wellness-calm/1200/540" alt="Espacio terapéutico sereno con tonos cálidos" loading="lazy" onerror="this.style.background='var(--dusty-rose)';this.alt='Imagen no disponible'">
+        </div>
+      </section>
+
+      <section class="e-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="e-faq-list">
+          <div class="e-faq-item">
+            <div class="e-faq-dot"></div>
+            <div>
+              <h3>Cómo funciona la primera sesión?</h3>
+              <p>Es un encuentro de 50 minutos donde exploramos qué te trae y si el enfoque se ajusta a lo que necesitas.</p>
+            </div>
+          </div>
+          <div class="e-faq-item">
+            <div class="e-faq-dot"></div>
+            <div>
+              <h3>Las sesiones son online?</h3>
+              <p>Sí, todas por videollamada. Esto permite flexibilidad sin perder la calidad del vínculo terapéutico.</p>
+            </div>
+          </div>
+          <div class="e-faq-item">
+            <div class="e-faq-dot"></div>
+            <div>
+              <h3>Con qué frecuencia nos vemos?</h3>
+              <p>Lo habitual es una vez por semana. Podemos ajustar la frecuencia según tu momento y necesidad.</p>
+            </div>
+          </div>
+          <div class="e-faq-item">
+            <div class="e-faq-dot"></div>
+            <div>
+              <h3>Qué pasa si necesito cancelar?</h3>
+              <p>Puedes reprogramar con 24 horas de anticipación sin costo. La flexibilidad es parte del proceso.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="option-divider"></div>
+
+  <!-- =============================================
+       OPCIÓN F — BEIGE EDITORIAL
+       Beige como hero. Cream-card para FAQ.
+       Headline grande editorial. Imagen panorámica.
+       FAQ en 2 columnas con números taupe. Radius 0.
+       ============================================= -->
+  <section class="option-block" id="opcion-f">
+    <div class="option-label">
+      <h2>Opción F</h2>
+      <p>Beige como superficie hero. Headline editorial grande. FAQ en grilla numerada de 2 columnas. Sin bordes redondeados. Tono formal, educativo.</p>
+    </div>
+    <div class="option-frame">
+      <nav class="f-nav">
+        <div class="logo">Instituto</div>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Formación</a></li>
+          <li><a href="#">Docentes</a></li>
+          <li><a href="#">Admisiones</a></li>
+        </ul>
+        <a href="#" class="cta-nav">Postular</a>
+      </nav>
+
+      <section class="f-hero">
+        <div class="f-hero-top">
+          <h1>Formación que transforma la práctica profesional</h1>
+          <div class="f-hero-meta">
+            <p>Programas de posgrado y formación continua con enfoque práctico, supervisión clínica y comunidad de aprendizaje activa.</p>
+            <a href="#" class="btn-primary">Ver programas</a>
+          </div>
+        </div>
+        <img class="f-hero-img" src="https://picsum.photos/seed/beige-editorial-arch/1400/500" alt="Espacio académico luminoso con arquitectura limpia" loading="lazy" onerror="this.style.background='var(--beige)';this.alt='Imagen no disponible'">
+      </section>
+
+      <section class="f-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="f-faq-grid">
+          <div class="f-faq-item">
+            <div>
+              <h3>Cuál es la modalidad?</h3>
+              <p>Híbrida. Clases online en vivo con instancias presenciales intensivas cada trimestre.</p>
+            </div>
+          </div>
+          <div class="f-faq-item">
+            <div>
+              <h3>Tiene validez oficial?</h3>
+              <p>Sí. Todos los programas están acreditados por el Ministerio de Educación y cuentan con resolución vigente.</p>
+            </div>
+          </div>
+          <div class="f-faq-item">
+            <div>
+              <h3>Hay becas disponibles?</h3>
+              <p>Ofrecemos becas parciales por mérito y por necesidad. El proceso es confidencial y se resuelve en 5 días.</p>
+            </div>
+          </div>
+          <div class="f-faq-item">
+            <div>
+              <h3>Cuándo abren inscripciones?</h3>
+              <p>Dos cohortes anuales: marzo y agosto. Pre-inscripción abierta todo el año con cupo limitado.</p>
+            </div>
+          </div>
+          <div class="f-faq-item">
+            <div>
+              <h3>Puedo hacer módulos sueltos?</h3>
+              <p>Sí. Ofrecemos módulos individuales como formación continua, sin necesidad de cursar el programa completo.</p>
+            </div>
+          </div>
+          <div class="f-faq-item">
+            <div>
+              <h3>Cómo es la supervisión?</h3>
+              <p>Grupos de supervisión clínica quincenal con docentes activos en práctica. Casos reales, retroalimentación directa.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  </main>
+
+  <script>
+    // Highlight nav link on scroll
+    const links = document.querySelectorAll('.option-switcher a');
+    const sections = document.querySelectorAll('.option-block');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          links.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+    sections.forEach(s => observer.observe(s));
+
+    // Prevent scroll-to-top on demo nav links
+    document.querySelectorAll('.option-frame a[href="#"]').forEach(a => {
+      a.addEventListener('click', e => e.preventDefault());
+    });
+  </script>
+</body>
+</html>

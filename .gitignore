@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Local editor/project metadata
+.idea/
+.vscode/
+*.iml
+
+# Local tool output and agent caches
+.impeccable/
+.agents/
+.codex/
+skills-lock.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build/cache output not needed for the static index/builder
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+.vite/
+.next/
+out/
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
